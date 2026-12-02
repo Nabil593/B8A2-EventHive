@@ -1,11 +1,7 @@
-import { NextFunction, Request, RequestHandler, Response } from "express";
+import { RequestHandler } from "express";
 import { eventService } from "./event.service";
 
-const createEventController = async (
-  req: Request,
-  res: Response,
-  next: NextFunction,
-) => {
+const createEventController: RequestHandler = async (req, res, next) => {
   try {
     const result = await eventService.createEventService(
       req.body,
@@ -74,9 +70,6 @@ const updateEventController: RequestHandler = async (req, res, next) => {
   try {
     const id = Number(req.params.id);
     const organizerId = req.user!.id;
-
-    console.log("Event ID:", id);
-    console.log("Organizer ID from token:", organizerId);
 
     if (!Number.isInteger(id) || id <= 0) {
       res.status(400).json({
