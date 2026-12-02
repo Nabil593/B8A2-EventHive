@@ -1,3 +1,4 @@
+import type {} from "../types/express";
 import { NextFunction, Request, RequestHandler, Response } from "express";
 import { jwtHelpers } from "../utils/jwtHelpers";
 
