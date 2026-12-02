@@ -8,6 +8,36 @@ const userSignupController: RequestHandler = async (
   next: NextFunction,
 ) => {
   try {
+    const { name, email, password } = req.body;
+
+    if (!name?.trim() || !email?.trim() || !password?.trim()) {
+      return res.status(400).json({
+        success: false,
+        message: "Validation Error",
+        errors: [
+          {
+            field: "name, email, password",
+            message: "Name, email and password are required",
+          },
+        ],
+      });
+    }
+
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (!emailRegex.test(email)) {
+      return res.status(400).json({
+        success: false,
+        message: "Validation Error",
+        errors: [
+          {
+            field: "email",
+            message: "Please provide a valid email",
+          },
+        ],
+      });
+    }
+
     const role = req.body.role || "attendee";
 
     if (!["attendee", "organizer"].includes(role)) {

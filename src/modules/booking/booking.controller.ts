@@ -6,15 +6,28 @@ const bookEventController: RequestHandler = async (req, res, next) => {
     const { event_id, tickets_booked } = req.body;
 
     // Validate input
-    if (
-      !Number.isInteger(event_id) ||
-      event_id <= 0 ||
-      !Number.isInteger(tickets_booked) ||
-      tickets_booked <= 0
-    ) {
+    // Validate input
+    const errors: { field: string; message: string }[] = [];
+
+    if (!Number.isInteger(event_id) || event_id <= 0) {
+      errors.push({
+        field: "event_id",
+        message: "Must be a valid positive integer",
+      });
+    }
+
+    if (!Number.isInteger(tickets_booked) || tickets_booked < 1) {
+      errors.push({
+        field: "tickets_booked",
+        message: "Must be at least 1",
+      });
+    }
+
+    if (errors.length > 0) {
       res.status(400).json({
         success: false,
-        message: "Invalid event_id or tickets_booked!",
+        message: "Validation Error",
+        errors,
       });
       return;
     }
